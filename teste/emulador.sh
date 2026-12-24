@@ -50,11 +50,13 @@ a,b,c,d=map(int,m.groups()); y=(b+d)//2; sh(f"input swipe {(a+c)//2} {y} {c-4} {
 PY
 sleep 1
 echo "camada no máximo: $(camada)"
-sh_ am start -W -a android.settings.SETTINGS; sleep 3
+# (as Configurações escondem camadas de outros apps; a tela inicial não)
+sh_ input keyevent HOME; sleep 3
 A1=$(sh_ dumpsys activity activities | grep -m1 -oE 'ResumedActivity.*')
-shot 06b-configuracoes-maximo
-python3 teste/tocar.py "Notifications" 1; sleep 3
+shot 06b-inicio-maximo
+python3 teste/tocar.py "Chrome" 1; sleep 4
 A2=$(sh_ dumpsys activity activities | grep -m1 -oE 'ResumedActivity.*')
+shot 06c-chrome-maximo
 ver "toque chegou a outro app no máximo" "$([ "$A1" != "$A2" ] && echo sim)" sim
 echo "$A1 -> $A2"
 sh_ input keyevent HOME
