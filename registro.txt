@@ -1,0 +1,101 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Night mode: no
+Starting: Intent { cmp=com.meuapp.escurototal/.TelaPrincipal }
+Status: ok
+LaunchState: COLD
+Activity: com.meuapp.escurototal/.TelaPrincipal
+TotalTime: 1223
+WaitTime: 1233
+Complete
+OK toque: escurecer a tela
+Starting: Intent { cmp=moe.shizuku.privileged.api/moe.shizuku.manager.MainActivity }
+info: starter begin
+info: killing old process...
+info: apk path is /data/app/~~pykQalnDYHlreUP09t8dvg==/moe.shizuku.privileged.api-Zrl3PdMi4ALiaP_rleRPqA==/base.apk
+info: starting server...
+info: shizuku_server pid is 3743
+info: shizuku_starter exit with 0
+Starting: Intent { cmp=com.meuapp.escurototal/.TelaPrincipal }
+Warning: Activity not started, its current task has been brought to the front
+OK toque: autorizar
+OK toque: all the time
+PASSOU permissão segura (1)
+PASSOU sobrepor (1)
+PASSOU bateria (1)
+OK toque: forçar escuro
+PASSOU forçar escuro (true)
+PASSOU modo escuro (Night mode: yes)
+Starting: Intent { cmp=com.meuapp.escurototal/.TelaPrincipal }
+Status: ok
+LaunchState: COLD
+Activity: com.meuapp.escurototal/.TelaPrincipal
+TotalTime: 1495
+WaitTime: 1590
+Complete
+OK toque: baixar o brilho
+OK toque: escurecer a tela
+PASSOU camada 50% (alpha=0.4)
+brilho com filtro: 10
+camada no máximo: alpha=0.8
+OK toque: chrome
+PASSOU toque chegou a outro app no máximo (sim)
+ResumedActivity: ActivityRecord{9d415ac u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11} -> ResumedActivity: ActivityRecord{471d4e u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t17}
+Starting: Intent { cmp=com.meuapp.escurototal/.TelaPrincipal }
+Warning: Activity not started, its current task has been brought to the front
+Status: ok
+LaunchState: HOT
+Activity: com.meuapp.escurototal/.TelaPrincipal
+TotalTime: 545
+WaitTime: 574
+Complete
+OK toque: escurecer a tela
+PASSOU toque atravessou e desligou ()
+PASSOU brilho devolvido (120)
+PASSOU botão ligou (sim)
+PASSOU botão desligou ()
+Starting: Intent { cmp=com.meuapp.escurototal/.TelaPrincipal }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.meuapp.escurototal/.TelaPrincipal
+TotalTime: 0
+WaitTime: 2
+Complete
+OK toque: ligar no horário
+        com.meuapp.escurototal
+        com.android.providers.settings
+        com.android.se
+        com.android.inputdevices
+--
+    RTC_WAKEUP #21: Alarm{373e355 type 0 origWhen 1798092000000 whenElapsed 12946474 com.meuapp.escurototal}
+      tag=*walarm*:desligar_hora
+      type=RTC_WAKEUP origWhen=2026-12-24 06:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+3h33m16s726ms app_standby=-3s978ms device_idle=-- battery_saver=-3s978ms
+--
+      operation=PendingIntent{59e16a: PendingIntentRecord{aef765b com.meuapp.escurototal broadcastIntent}}
+      idle-options=Bundle[{android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0}]
+    ELAPSED_WAKEUP #22: Alarm{3674ef8 type 2 origWhen 14024253 whenElapsed 14024253 com.google.android.gms}
+      tag=*walarm*:com.google.android.location.ALARM_WAKEUP_IN_OUT_DOOR_COLLECTOR
+--
+    RTC_WAKEUP #32: Alarm{527d26c type 0 origWhen 1798142400000 whenElapsed 63346475 com.meuapp.escurototal}
+      tag=*walarm*:ligar_hora
+      type=RTC_WAKEUP origWhen=2026-12-24 20:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x9
+      policyWhenElapsed: requester=+17h33m16s727ms app_standby=-3s980ms device_idle=-- battery_saver=-3s980ms
+--
+restarting adbd as root
+Fri Dec 25 05:59:50 UTC 2026
+PASSOU horário desligou às 6h ()
+Fri Dec 25 19:59:50 UTC 2026
+PASSOU horário ligou às 20h (sim)
+0
+hora do aparelho: Thu Dec 24 02:28:24 UTC 2026
+camada após reinício: alpha=0.8
+                android.title=String (Inicie o Shizuku)
+12-24 02:27:37.898   314   314 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-24 02:27:37.901   314   314 I AndroidRuntime: Using default boot image
+12-24 02:27:37.901   314   314 I AndroidRuntime: Leaving lock profiling enabled
+12-24 02:27:42.079   704   704 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-24 02:27:55.585  2629  2649 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
