@@ -40,10 +40,24 @@ python3 teste/tocar.py "Escurecer a tela" 1; sleep 2
 ver "camada 50%" "$(camada)" "alpha=0.4"
 echo "brilho com filtro: $(sh_ settings get system screen_brightness)"
 shot 06-ligado
-# O toque precisa atravessar a camada, mesmo no máximo
-sh_ input keyevent HOME
-for i in 1 2 3 4 5; do sh_ am broadcast -n $PKG/.Acoes -a escurecer >/dev/null; done; sleep 1
+# No máximo, o toque precisa chegar a OUTRO app (Configurações)
+python3 - <<'PY'
+import re,subprocess
+sh=lambda c:subprocess.run(["adb","shell",c],capture_output=True,text=True).stdout
+sh("uiautomator dump /sdcard/u.xml"); x=sh("cat /sdcard/u.xml")
+m=re.search(r'content-desc="Intensidade do filtro"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
+a,b,c,d=map(int,m.groups()); y=(b+d)//2; sh(f"input swipe {(a+c)//2} {y} {c-4} {y} 500")
+PY
+sleep 1
 echo "camada no máximo: $(camada)"
+sh_ am start -W -a android.settings.SETTINGS; sleep 3
+A1=$(sh_ dumpsys activity activities | grep -m1 -oE 'ResumedActivity.*')
+shot 06b-configuracoes-maximo
+python3 teste/tocar.py "Notifications" 1; sleep 3
+A2=$(sh_ dumpsys activity activities | grep -m1 -oE 'ResumedActivity.*')
+ver "toque chegou a outro app no máximo" "$([ "$A1" != "$A2" ] && echo sim)" sim
+echo "$A1 -> $A2"
+sh_ input keyevent HOME
 sh_ am start -W -n $PKG/.TelaPrincipal; sleep 1
 python3 teste/tocar.py "Escurecer a tela" 1; sleep 2
 ver "toque atravessou e desligou" "$(camada)" ""
@@ -64,6 +78,13 @@ sh_ am start -W -n $PKG/.TelaPrincipal; sleep 1
 python3 teste/tocar.py "Ligar no horário"; sleep 2
 sh_ input swipe 500 1500 500 300 300; shot 10-horario
 sh_ dumpsys alarm | grep -A3 "$PKG" | head -20
+# Horário: o relógio chega à hora de desligar e à de ligar
+adb root; sleep 3; adb wait-for-device
+sh_ settings put global auto_time 0
+sh_ date 122505592026.50; sh_ am broadcast -a android.intent.action.TIME_SET >/dev/null; sleep 18
+ver "horário desligou às 6h" "$(camada)" ""
+sh_ date 122519592026.50; sh_ am broadcast -a android.intent.action.TIME_SET >/dev/null; sleep 18
+ver "horário ligou às 20h" "$([ -n "$(camada)" ] && echo sim)" sim
 # Reinício: o filtro volta conforme o horário
 sh_ "dumpsys alarm | grep -c 'tag=.*$PKG'"
 adb reboot; adb wait-for-device; until [ "$(sh_ getprop sys.boot_completed)" = 1 ]; do sleep 2; done; sleep 35

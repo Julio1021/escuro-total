@@ -225,11 +225,11 @@ class TelaPrincipal : Activity() {
                       else "Precisa autorizar o Shizuku uma vez")
         extra.marcar(Controle.extra(this) && Controle.podeSeguro(this))
 
-        escuro.detalhe("Usa o tema escuro nos menus e nos apps que têm")
+        escuro.detalhe("Tema escuro nos menus e nos apps")
         escuro.marcar(Controle.modoEscuro(this))
         val ok = Ponte.autorizado()
         val rodando = Ponte.rodando()
-        forcar.detalhe("Alguns apps podem ficar com cores estranhas")
+        forcar.detalhe("As cores de alguns podem mudar")
         if (!ocupado) Ponte.fundo {
             val ativo = Controle.forcarAtivo()
             runOnUiThread { if (!ocupado) forcar.marcar(ativo) }
